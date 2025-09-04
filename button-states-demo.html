@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ボタン・リンクの状態デモ</title>
+    <style>
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        background: #f8f9fa;
+        color: #333;
+      }
+
+      .section {
+        background: white;
+        padding: 30px;
+        margin-bottom: 40px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        color: #2c3e50;
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      h2 {
+        color: #34495e;
+        border-bottom: 2px solid #e9ecef;
+        padding-bottom: 10px;
+        margin-bottom: 30px;
+      }
+
+      .demo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .demo-item {
+        text-align: center;
+        padding: 20px;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+        background: #fdfdfd;
+      }
+
+      .demo-item h3 {
+        margin-top: 0;
+        color: #495057;
+        font-size: 16px;
+      }
+
+      .demo-item p {
+        font-size: 14px;
+        color: #6c757d;
+        margin-bottom: 20px;
+      }
+
+      .button-frame {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        background: #ffffff;
+        display: inline-block;
+        margin: 20px 0;
+      }
+
+      /* ボタンの基本スタイル */
+      .btn {
+        padding: 12px 24px;
+        margin: 80px 120px;
+        background-color: #007bff;
+        color: white;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        display: inline-block;
+        text-decoration: none;
+        font-family: inherit;
+      }
+
+      /* ホバー状態 */
+      .btn:hover {
+        background-color: #0056b3;
+        transform: translateY(-1px);
+      }
+
+      /* クリック状態 */
+      .btn:active {
+        background-color: #003f7f;
+        transform: translateY(0);
+      }
+
+      /* フォーカス状態 */
+      .btn:focus {
+        outline: 2px solid #fd7e14;
+        outline-offset: 2px;
+      }
+
+      /* 無効状態 */
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        background-color: #6c757d;
+      }
+
+      .btn:disabled:hover {
+        background-color: #6c757d;
+        transform: none;
+      }
+
+      /* ローディング状態 */
+      .btn-loading {
+        position: relative;
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      .spinner {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid transparent;
+        border-top: 2px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-right: 8px;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* リンクの基本スタイル */
+      .link {
+        color: #007bff;
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 16px;
+        display: inline-block;
+        padding: 8px 12px;
+        margin: 30px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+      }
+
+      /* リンクのホバー状態 */
+      .link:hover {
+        color: #0056b3;
+        background-color: #e9f4ff;
+      }
+
+      /* リンクのクリック状態 */
+      .link:active {
+        color: #003f7f;
+        background-color: #cce7ff;
+      }
+
+      /* リンクのフォーカス状態 */
+      .link:focus {
+        outline: 2px solid #fd7e14;
+        outline-offset: 2px;
+      }
+
+      /* 訪問済みリンク */
+      .link:visited {
+        color: #6f42c1;
+      }
+
+      /* クリック不可リンク */
+      .link-disabled {
+        color: #adb5bd;
+        pointer-events: none;
+        cursor: default;
+        opacity: 0.6;
+      }
+
+      /* ボタン風リンク */
+      .link-button {
+        background-color: #28a745;
+        color: white;
+        padding: 12px 24px;
+        margin: 30px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+      }
+
+      .link-button:hover {
+        background-color: #218838;
+        color: white;
+        transform: translateY(-1px);
+      }
+
+      .link-button:active {
+        background-color: #1e7e34;
+        color: white;
+        transform: translateY(0);
+      }
+
+      .link-button:focus {
+        outline: 2px solid #fd7e14;
+        outline-offset: 2px;
+      }
+
+      /* 状態確認用のボタン */
+      .state-demo {
+        margin: 20px 0;
+      }
+
+      .instruction {
+        background: #e7f3ff;
+        padding: 15px;
+        border-left: 4px solid #007bff;
+        margin: 20px 0;
+        font-size: 14px;
+        color: #0056b3;
+      }
+
+      /* 個別状態デモ用 */
+      .hover-demo:hover {
+        background-color: #0056b3 !important;
+      }
+
+      .active-demo:active {
+        background-color: #003f7f !important;
+      }
+
+      .focus-demo:focus {
+        outline: 2px solid #fd7e14 !important;
+        outline-offset: 2px !important;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>ボタン・リンクの状態デモ</h1>
+
+    <div class="section">
+      <h2>ボタンの状態</h2>
+
+      <div class="demo-grid">
+        <div class="demo-item">
+          <h3>通常状態</h3>
+          <p>デフォルトの状態</p>
+          <div class="button-frame">
+            <button class="btn">送信する</button>
+          </div>
+        </div>
+
+        <div class="demo-item">
+          <h3>ホバー状態</h3>
+          <p>マウスカーソルを重ねた状態</p>
+          <div class="button-frame">
+            <button class="btn hover-demo">送信する</button>
+          </div>
+          <div class="instruction">
+            ↑ このボタンにマウスを重ねてみてください
+          </div>
+        </div>
+
+        <div class="demo-item">
+          <h3>クリック状態</h3>
+          <p>クリック中の瞬間的な状態</p>
+          <div class="button-frame">
+            <button class="btn active-demo">送信する</button>
+          </div>
+          <div class="instruction">↑ このボタンをクリックしてみてください</div>
+        </div>
+
+        <div class="demo-item">
+          <h3>フォーカス状態</h3>
+          <p>キーボードで選択された状態</p>
+          <div class="button-frame">
+            <button class="btn focus-demo">送信する</button>
+          </div>
+          <div class="instruction">
+            ↑ Tabキーでフォーカスを移動するか、クリックしてみてください
+          </div>
+        </div>
+
+        <div class="demo-item">
+          <h3>無効状態</h3>
+          <p>クリックできない状態</p>
+          <div class="button-frame">
+            <button class="btn" disabled>送信する</button>
+          </div>
+        </div>
+
+        <div class="demo-item">
+          <h3>ローディング状態</h3>
+          <p>処理中でクリックできない状態</p>
+          <div class="button-frame">
+            <button class="btn btn-loading" disabled>
+              <span class="spinner"></span>送信中...
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>リンクの状態</h2>
+
+      <div class="demo-grid">
+        <div class="demo-item">
+          <h3>通常状態</h3>
+          <p>デフォルトの状態</p>
+          <div class="button-frame">
+            <a href="#" class="link">公式サイトへ</a>
+          </div>
+        </div>
+
+        <div class="demo-item">
+          <h3>ホバー状態</h3>
+          <p>マウスカーソルを重ねた状態</p>
+          <div class="button-frame">
+            <a href="#" class="link">公式サイトへ</a>
+          </div>
+          <div class="instruction">
+            ↑ このリンクにマウスを重ねてみてください
+          </div>
+        </div>
+
+        <div class="demo-item">
+          <h3>クリック状態</h3>
+          <p>クリック中の瞬間的な状態</p>
+          <div class="button-frame">
+            <a href="#" class="link">公式サイトへ</a>
+          </div>
+          <div class="instruction">↑ このリンクをクリックしてみてください</div>
+        </div>
+
+        <div class="demo-item">
+          <h3>フォーカス状態</h3>
+          <p>キーボードで選択された状態</p>
+          <div class="button-frame">
+            <a href="#" class="link">公式サイトへ</a>
+          </div>
+          <div class="instruction">
+            ↑ Tabキーでフォーカスを移動するか、クリックしてみてください
+          </div>
+        </div>
+
+        <div class="demo-item">
+          <h3>訪問済み状態</h3>
+          <p>一度クリックしたリンクの状態</p>
+          <div class="button-frame">
+            <a href="https://example.com" class="link">公式サイトへ</a>
+          </div>
+          <div class="instruction">
+            ↑ このリンクをクリックして戻ってくると紫色になります
+          </div>
+        </div>
+
+        <div class="demo-item">
+          <h3>クリック不可状態</h3>
+          <p>クリックできない状態</p>
+          <div class="button-frame">
+            <a href="#" class="link link-disabled">公式サイトへ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>ボタン風リンク</h2>
+
+      <div class="demo-grid">
+        <div class="demo-item">
+          <h3>通常状態</h3>
+          <p>ボタンのようなスタイルのリンク</p>
+          <div class="button-frame">
+            <a href="#" class="link-button">詳細を見る</a>
+          </div>
+        </div>
+
+        <div class="demo-item">
+          <h3>ホバー状態</h3>
+          <p>マウスカーソルを重ねた状態</p>
+          <div class="button-frame">
+            <a href="#" class="link-button">詳細を見る</a>
+          </div>
+          <div class="instruction">
+            ↑ このリンクにマウスを重ねてみてください
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>キーボード操作確認</h2>
+      <div class="instruction">
+        Tabキーを押してフォーカスを移動し、Enterキーやスペースキーで実行してみてください。
+      </div>
+
+      <div style="text-align: center; padding: 20px">
+        <button
+          class="btn"
+          style="margin: 10px"
+          onclick="alert('ボタンがクリックされました！')"
+        >
+          ボタン 1
+        </button>
+        <a
+          href="#"
+          class="link"
+          style="margin: 10px"
+          onclick="alert('リンクがクリックされました！')"
+          >リンク 1</a
+        >
+        <button
+          class="btn"
+          style="margin: 10px"
+          onclick="alert('ボタン2がクリックされました！')"
+        >
+          ボタン 2
+        </button>
+        <a
+          href="#"
+          class="link-button"
+          style="margin: 10px"
+          onclick="alert('ボタン風リンクがクリックされました！')"
+          >ボタン風リンク</a
+        >
+      </div>
+    </div>
+
+    <script>
+      // ローディング状態のデモ用
+      function simulateLoading() {
+        const button = document.querySelector(".btn-loading");
+        if (button) {
+          button.innerHTML = '<span class="spinner"></span>送信中...';
+        }
+      }
+
+      // ページ読み込み時にローディング状態を開始
+      document.addEventListener("DOMContentLoaded", simulateLoading);
+
+      // リンクのクリックでページ遷移を防ぐ（デモ用）
+      document.querySelectorAll('a[href="#"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+        });
+      });
+    </script>
+  </body>
+</html>

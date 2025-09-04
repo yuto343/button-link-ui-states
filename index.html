@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ボタン・リンク状態一覧</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #f8f9fa;
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+        }
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .link-item {
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            background: #fdfdfd;
+        }
+        .link-item h3 {
+            margin-top: 0;
+            color: #495057;
+            font-size: 16px;
+        }
+        .link-item a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .link-item a:hover {
+            background: #0056b3;
+        }
+        .instructions {
+            background: #e7f3ff;
+            padding: 15px;
+            border-left: 4px solid #007bff;
+            margin-bottom: 30px;
+            font-size: 14px;
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ボタン・リンク状態スクリーンショット用</h1>
+        
+        <div class="instructions">
+            各リンクをクリックして個別のページを開き、そこでスクリーンショットを撮影してください。<br>
+            各ページではボタン・リンクが中央に表示されます。
+        </div>
+
+        <h2>ボタンの状態</h2>
+        <div class="links-grid">
+            <div class="link-item">
+                <h3>通常状態</h3>
+                <a href="button-normal.html" target="_blank">開く</a>
+            </div>
+            <div class="link-item">
+                <h3>ホバー状態</h3>
+                <a href="button-hover.html" target="_blank">開く</a>
+            </div>
+            <div class="link-item">
+                <h3>アクティブ状態</h3>
+                <a href="button-active.html" target="_blank">開く</a>
+            </div>
+            <div class="link-item">
+                <h3>フォーカス状態</h3>
+                <a href="button-focus.html" target="_blank">開く</a>
+            </div>
+            <div class="link-item">
+                <h3>デフォルトフォーカス状態</h3>
+                <a href="button-focus-default.html" target="_blank">開く</a>
+            </div>
+            <div class="link-item">
+                <h3>無効状態</h3>
+                <a href="button-disabled.html" target="_blank">開く</a>
+            </div>
+            <div class="link-item">
+                <h3>ローディング状態</h3>
+                <a href="button-loading.html" target="_blank">開く</a>
+            </div>
+        </div>
+
+        <h2>リンクの状態</h2>
+        <div class="links-grid">
+            <div class="link-item">
+                <h3>通常状態</h3>
+                <a href="link-normal.html" target="_blank">開く</a>
+            </div>
+            <div class="link-item">
+                <h3>ホバー状態</h3>
+                <a href="link-hover.html" target="_blank">開く</a>
+            </div>
+            <div class="link-item">
+                <h3>アクティブ状態</h3>
+                <a href="link-active.html" target="_blank">開く</a>
+            </div>
+            <div class="link-item">
+                <h3>フォーカス状態</h3>
+                <a href="link-focus.html" target="_blank">開く</a>
+            </div>
+            <div class="link-item">
+                <h3>デフォルトフォーカス状態</h3>
+                <a href="link-focus-default.html" target="_blank">開く</a>
+            </div>
+            <div class="link-item">
+                <h3>クリック不可状態</h3>
+                <a href="link-disabled.html" target="_blank">開く</a>
+            </div>
+        </div>
+
+        <h2>ボタン風リンクの状態</h2>
+        <div class="links-grid">
+            <div class="link-item">
+                <h3>通常状態</h3>
+                <a href="link-button-normal.html" target="_blank">開く</a>
+            </div>
+            <div class="link-item">
+                <h3>ホバー状態</h3>
+                <a href="link-button-hover.html" target="_blank">開く</a>
+            </div>
+            <div class="link-item">
+                <h3>アクティブ状態</h3>
+                <a href="link-button-active.html" target="_blank">開く</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
